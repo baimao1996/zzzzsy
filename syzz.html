@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            margin:0;
+            padding:0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f4f7f6;
+        }
+        .container {
+            text-align: center;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .notification{
+            background-color: #f4f7f6;
+            padding: 10px;
+        }
+        button {
+            background-color: #6c5ce7;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            border:none;
+            cursor:pointer;
+            margin:10px;
+            font-size: 18px;
+            width: 80%;
+        }
+        @media (min-width: 576px){
+            button {
+                width: auto;
+            }
+        }
+  </style>
+  <script>
+    function loadDomains(callback) {
+      var request = new XMLHttpRequest();
+      request.onreadystatechange = function() {
+        if (request.readyState == 4 && request.status == 200) {
+          var damains = request.responseText.split('\n').filter(line => line.trim() !== '');
+          callback(damains);
+        }
+      };damains
+      request.open("GET", "damains.txt", true);
+      request.send();
+    }
+ 
+    function navigate() {
+      loadDomains(function(damains) {
+        var randomStr = randomString(8);
+        var baseURL = 'http://';
+        var remainingURL = '.' + getRandomElement(damains) + ':2022';
+        var finalURL = baseURL + randomStr + remainingURL;
+        window.location = finalURL;
+      });
+    }
+ 
+    function clearCache() {
+      window.location.reload();
+    }
+ 
+    function getRandomElement(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+ 
+    function randomString(length) {
+      var result = '';
+      var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      var charactersLength = characters.length;
+      for (var i = 0; i < length; i++) {
+        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+      }
+      return result;
+    }
+  </script>
+</head>
+<body>
+    <div class="container">
+        <div class="notification">
+            <h2>如遇无法访问</h2>
+            <p>多点击几遍清理缓存重试，再不行联系上级。</p>
+        </div>
+        <button id="visit" onClick="navigate()">立即访问</button>
+        <button id="refresh" onClick="clearCache()">清理缓存</button>
+    </div>
+</body>
+</html>
